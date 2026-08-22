@@ -3,10 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vedant Panhale — Product Engineer</title>
+<title>Vedant Panhale — UI/UX + Full-Stack Developer</title>
+<meta name="description" content="Vedant Panhale — UI/UX and full-stack developer. Building SwipeHire, FocusGuard AI, and BudgetWise. Open to internships, freelance work, and collaborations.">
+<meta property="og:title" content="Vedant Panhale — UI/UX + Full-Stack Developer">
+<meta property="og:description" content="I design and build products end to end — from interface to database. Currently shipping SwipeHire, FocusGuard AI, and BudgetWise.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23FF4D2E%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#FFFFFF;
@@ -194,10 +200,20 @@
     .pill .blip{animation:none;}
     .p-card{transition:none;}
   }
+  .nav-toggle{display:none;width:38px;height:38px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);align-items:center;justify-content:center;flex-shrink:0;}
+  .nav-toggle svg{transition:transform .2s ease;}
+  .nav-toggle.open svg{transform:rotate(90deg);}
+  .nav-mobile-panel{display:none;flex-direction:column;padding:6px 32px 18px;border-top:1px solid var(--line);background:var(--paper);}
+  .nav-mobile-panel.open{display:flex;}
+  .nav-mobile-panel a{font-family:'Space Mono',monospace;font-size:0.9rem;color:var(--mute);padding:12px 0;border-bottom:1px solid var(--line);}
+  .nav-mobile-panel a:last-child{border-bottom:none;}
+  .nav-mobile-panel a:hover{color:var(--ink);}
+
   @media (max-width:600px){
     .hero{padding:96px 0 70px;}
     section{padding:64px 0;}
     .nav-links{display:none;}
+    .nav-toggle{display:flex;}
     .about-grid{gap:30px;}
   }
 </style>
@@ -206,13 +222,21 @@
 
 <nav>
   <div class="wrap">
-    <div class="nav-mark"><span class="dot"></span>Vedant Panhale</div>
+    <a href="#top" class="nav-mark"><span class="dot"></span>Vedant Panhale</a>
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </div>
     <div class="pill"><span class="blip"></span>Open to work</div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMobilePanel">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div class="nav-mobile-panel" id="navMobilePanel">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
   </div>
 </nav>
 
@@ -221,7 +245,7 @@
   <div class="hero-shape two"></div>
   <div class="wrap">
     <div class="eyebrow-row reveal">
-      <span class="eyebrow">Product engineer <strong>·</strong> UI/UX + full-stack</span>
+      <span class="eyebrow">UI/UX design <strong>·</strong> full-stack development</span>
     </div>
     <h1 class="reveal">
       <span>Vedant</span>
@@ -278,7 +302,7 @@
     <p class="section-sub reveal">Drag the card, or use the arrows — yes, it works exactly like SwipeHire.</p>
 
     <div class="deck-wrap reveal">
-      <div class="deck" id="deck">
+      <div class="deck" id="deck" role="group" aria-label="Project cards" aria-roledescription="carousel">
         <!-- cards injected by JS -->
       </div>
       <div class="deck-controls">
@@ -290,8 +314,11 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
         </button>
       </div>
-      <div class="deck-hint">card <span id="cardIndex">1</span> of <span id="cardTotal">3</span></div>
+      <div class="deck-hint" aria-live="polite">card <span id="cardIndex">1</span> of <span id="cardTotal">3</span></div>
     </div>
+    <noscript>
+      <p style="margin-top:24px;color:var(--mute);">JavaScript is required to view the interactive project deck. Visit my <a href="https://github.com/vedantpanhale1055-MH" style="text-decoration:underline;">GitHub</a> to see all projects directly.</p>
+    </noscript>
   </div>
 </section>
 
@@ -299,7 +326,7 @@
   <div class="wrap">
     <div class="section-eyebrow reveal">contact</div>
     <h2 class="contact-title reveal">Let's build<br>something <span class="accent">real.</span></h2>
-    <p class="contact-sub reveal">Open to internships, freelance work, and collaborations. Fill in your details below.</p>
+    <p class="contact-sub reveal">Open to internships, freelance work, and collaborations. Reach out directly below.</p>
     <div class="contact-links reveal">
       <!-- EDIT HERE: replace href + visible text with your real details -->
       <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vedant.panhale.1055@gmail.com&su=Portfolio%20Contact" target="_blank" rel="noopener">
@@ -324,6 +351,22 @@
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---- Mobile nav toggle ---- */
+const navToggle = document.getElementById('navToggle');
+const navPanel = document.getElementById('navMobilePanel');
+navToggle.addEventListener('click', () => {
+  const isOpen = navPanel.classList.toggle('open');
+  navToggle.classList.toggle('open', isOpen);
+  navToggle.setAttribute('aria-expanded', isOpen);
+});
+navPanel.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navPanel.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
 
 /* ---- In-page nav: intercept hash links and scroll manually ---- */
 /* (some preview environments mistake plain #hash navigation for leaving the page) */
