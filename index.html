@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vedant Panhale — Product Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --panel:#F4EFE4;
+    --ink:#141110;
+    --violet:#5B2FE0;
+    --violet-dim:#EFE9FC;
+    --coral:#FF4D2E;
+    --coral-dim:#FFE9E2;
+    --line:#E7E2D6;
+    --mute:#6B655C;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .mono{font-family:'Space Mono',monospace;}
+  .display{font-family:'Bricolage Grotesque',sans-serif;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--violet);color:#fff;}
+
+  /* focus */
+  a:focus-visible, button:focus-visible{outline:2.5px solid var(--violet); outline-offset:3px; border-radius:4px;}
+
+  /* ---------- NAV ---------- */
+  nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,0.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;}
+  .nav-mark{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;display:flex;align-items:center;gap:9px;}
+  .nav-mark .dot{width:9px;height:9px;border-radius:50%;background:var(--coral);flex-shrink:0;}
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a{font-family:'Space Mono',monospace;font-size:0.82rem;letter-spacing:0.02em;color:var(--mute);position:relative;padding:4px 0;transition:color .15s ease;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--coral);transition:width .2s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .pill{font-family:'Space Mono',monospace;font-size:0.72rem;padding:6px 12px;border-radius:99px;background:var(--violet-dim);color:var(--violet);display:flex;align-items:center;gap:6px;white-space:nowrap;}
+  .pill .blip{width:6px;height:6px;border-radius:50%;background:var(--violet);animation:blip 2.2s ease-in-out infinite;}
+  @keyframes blip{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:120px 0 100px;overflow:hidden;}
+  .hero-shape{
+    position:absolute;
+    top:60px;right:-60px;
+    width:420px;height:280px;
+    background:var(--coral);
+    border-radius:28px;
+    transform:rotate(9deg);
+    opacity:0.13;
+    z-index:0;
+  }
+  .hero-shape.two{
+    top:220px;right:20px;
+    width:300px;height:200px;
+    background:var(--violet);
+    transform:rotate(-7deg);
+    opacity:0.10;
+  }
+  .hero .wrap{position:relative;z-index:1;}
+  .eyebrow-row{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:0.82rem;letter-spacing:0.04em;color:var(--mute);text-transform:uppercase;}
+  .eyebrow strong{color:var(--coral);}
+
+  .hero h1{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:800;
+    font-size:clamp(3.2rem,9vw,6.2rem);
+    line-height:0.94;
+    letter-spacing:-0.03em;
+    margin-bottom:28px;
+  }
+  .hero h1 span{display:block;}
+  .hero h1 .accent{color:var(--violet);font-style:italic;font-weight:600;}
+
+  .hero p.lede{font-size:1.15rem;color:var(--mute);max-width:520px;margin-bottom:36px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:10px;font-weight:600;font-size:0.95rem;font-family:'Inter',sans-serif;transition:transform .15s ease, box-shadow .15s ease;}
+  .btn-primary{background:var(--ink);color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(20,17,16,0.4);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px);}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.2,.7,.3,1), transform .6s cubic-bezier(.2,.7,.3,1);}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  section{padding:90px 0;position:relative;}
+  .section-eyebrow{font-family:'Space Mono',monospace;font-weight:700;font-size:0.82rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--violet);margin-bottom:12px;display:flex;align-items:center;gap:9px;}
+  .section-eyebrow::before{content:'';width:18px;height:3px;border-radius:2px;background:var(--coral);}
+  .section-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-0.02em;margin-bottom:12px;}
+  .section-sub{color:var(--mute);max-width:520px;font-size:1rem;margin-bottom:44px;}
+
+  /* ---------- ABOUT ---------- */
+  #about{border-top:1px solid var(--line);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;gap:36px;}}
+  .about-text{font-size:1.08rem;color:var(--ink);}
+  .about-text p{margin-bottom:16px;color:var(--mute);}
+  .about-text p strong{color:var(--ink);}
+
+  .marquee-col{display:flex;flex-direction:column;gap:14px;overflow:hidden;}
+  .marquee-label{font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--mute);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:2px;}
+  .marquee-track{display:flex;gap:10px;width:max-content;}
+  .marquee-track.left{animation:scrollLeft 26s linear infinite;}
+  .marquee-track.right{animation:scrollRight 30s linear infinite;}
+  .marquee-track.left2{animation:scrollLeft 34s linear infinite;}
+  .marquee-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+  @keyframes scrollLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @keyframes scrollRight{from{transform:translateX(-50%);}to{transform:translateX(0);}}
+  .tag{font-family:'Space Mono',monospace;font-size:0.82rem;padding:8px 15px;border-radius:8px;white-space:nowrap;border:1px solid var(--line);}
+  .tag.v{background:var(--violet-dim);color:var(--violet);border-color:transparent;}
+  .tag.c{background:var(--coral-dim);color:var(--coral);border-color:transparent;}
+  .tag.n{background:var(--panel);color:var(--ink);border-color:transparent;}
+
+  /* ---------- PROJECTS / SWIPE DECK ---------- */
+  #projects{border-top:1px solid var(--line);background:var(--panel);}
+  .deck-wrap{display:flex;flex-direction:column;align-items:center;}
+  .deck{position:relative;width:100%;max-width:460px;height:430px;margin-bottom:26px;touch-action:pan-y;}
+  .p-card{
+    position:absolute;inset:0;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:26px 26px 24px;
+    display:flex;flex-direction:column;
+    box-shadow:0 24px 50px -24px rgba(20,17,16,0.28);
+    cursor:grab;
+    user-select:none;
+    transition:transform .35s cubic-bezier(.2,.8,.3,1), opacity .35s ease;
+  }
+  .p-card:active{cursor:grabbing;}
+  .p-card.dragging{transition:none;}
+  .p-card .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+  .p-card .card-num{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--mute);}
+  .p-card .card-status{font-family:'Space Mono',monospace;font-size:0.72rem;padding:5px 11px;border-radius:99px;background:var(--violet-dim);color:var(--violet);}
+  .p-card .card-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:-0.01em;margin-bottom:12px;}
+  .p-card .card-desc{color:var(--mute);font-size:0.96rem;flex:1;}
+  .p-card .card-tech{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 20px;}
+  .p-card .tech-tag{font-family:'Space Mono',monospace;font-size:0.7rem;padding:4px 10px;background:var(--panel);border-radius:6px;color:var(--mute);}
+  .p-card .card-link{font-family:'Space Mono',monospace;font-size:0.85rem;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:7px;padding-top:14px;border-top:1px solid var(--line);}
+  .p-card .card-link svg{transition:transform .15s ease;}
+  .p-card .card-link:hover svg{transform:translate(2px,-2px);}
+  .swipe-stamp{position:absolute;top:24px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.4rem;letter-spacing:0.04em;border:3px solid;border-radius:8px;padding:4px 12px;opacity:0;transform:rotate(-14deg);pointer-events:none;}
+  .swipe-stamp.next{left:24px;color:var(--violet);border-color:var(--violet);}
+  .swipe-stamp.prev{right:24px;color:var(--coral);border-color:var(--coral);transform:rotate(14deg);}
+
+  .deck-controls{display:flex;align-items:center;gap:22px;}
+  .deck-btn{width:46px;height:46px;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .15s ease, border-color .15s ease;}
+  .deck-btn:hover{transform:translateY(-2px);border-color:var(--ink);}
+  .deck-dots{display:flex;gap:8px;}
+  .deck-dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s ease, width .2s ease;}
+  .deck-dot.active{background:var(--coral);width:20px;border-radius:4px;}
+  .deck-hint{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--mute);margin-top:18px;}
+
+  /* ---------- CONTACT ---------- */
+  #contact{background:var(--ink);color:#fff;}
+  #contact .section-eyebrow{color:var(--coral);}
+  #contact .section-eyebrow::before{background:var(--violet);}
+  .contact-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2.4rem,7vw,4.4rem);letter-spacing:-0.03em;line-height:0.98;margin-bottom:30px;}
+  .contact-title .accent{color:var(--violet);font-style:italic;font-weight:600;}
+  .contact-sub{color:#B9B4AC;max-width:480px;font-size:1.05rem;margin-bottom:44px;}
+  .contact-links{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,0.14);}
+  .contact-links a{display:flex;align-items:center;justify-content:space-between;padding:20px 4px;border-bottom:1px solid rgba(255,255,255,0.14);transition:padding-left .15s ease, color .15s ease;}
+  .contact-links a:hover{padding-left:10px;color:var(--coral);}
+  .contact-links .label{font-family:'Space Mono',monospace;font-size:0.78rem;color:#8A8479;text-transform:uppercase;letter-spacing:0.04em;}
+  .contact-links .value{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:1.15rem;}
+  .contact-links svg{opacity:0.5;transition:transform .15s ease;}
+  .contact-links a:hover svg{transform:translate(3px,-3px);opacity:1;}
+
+  footer{padding:34px 0 44px;text-align:center;color:#8A8479;font-size:0.82rem;font-family:'Space Mono',monospace;background:var(--ink);}
+  footer a{border-bottom:1px dashed #4A453D;}
+  footer a:hover{color:var(--coral);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .marquee-track.left,.marquee-track.right,.marquee-track.left2{animation:none;}
+    .pill .blip{animation:none;}
+    .p-card{transition:none;}
+  }
+  @media (max-width:600px){
+    .hero{padding:96px 0 70px;}
+    section{padding:64px 0;}
+    .nav-links{display:none;}
+    .about-grid{gap:30px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark"><span class="dot"></span>Vedant Panhale</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="pill"><span class="blip"></span>Open to work</div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-shape"></div>
+  <div class="hero-shape two"></div>
+  <div class="wrap">
+    <div class="eyebrow-row reveal">
+      <span class="eyebrow">Product engineer <strong>·</strong> UI/UX + full-stack</span>
+    </div>
+    <h1 class="reveal">
+      <span>Vedant</span>
+      <span>Panhale<span class="accent">.</span></span>
+    </h1>
+    <p class="lede reveal">I design and build products end to end — from the interface down to the database. Currently shipping <span style="color:var(--ink);font-weight:600;">SwipeHire</span>, <span style="color:var(--ink);font-weight:600;">FocusGuard AI</span>, and <span style="color:var(--ink);font-weight:600;">BudgetWise</span>.</p>
+    <div class="hero-ctas reveal">
+      <a class="btn btn-primary" href="#projects">See what I've built</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-eyebrow reveal">about</div>
+    <h2 class="section-title reveal">Design instincts, engineer's follow-through</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I work across <strong>UI/UX design</strong> and <strong>full-stack development</strong> — I like owning a product from the first wireframe to the deployed backend, rather than handing it off halfway.</p>
+        <p>Most of what I build starts as an independent project: a real problem, a working prototype, then a shipped product. That's how <strong>SwipeHire</strong>, <strong>FocusGuard AI</strong>, and <strong>BudgetWise</strong> came together — each one taken from idea through to a live, iterated build.</p>
+        <p>I work solo across the full stack: designing the interface, wiring up the backend and database, and deploying the result. Between projects I build smaller tools too — a handful of Python CLI utilities live on my GitHub, built for the same reason as everything else: to solve a real problem and ship it.</p>
+      </div>
+      <div class="marquee-col reveal">
+        <div class="marquee-label">stack</div>
+        <div class="marquee-row">
+          <div class="marquee-track left">
+            <span class="tag v">Java</span><span class="tag n">Python</span><span class="tag n">C</span><span class="tag n">C++</span><span class="tag c">JavaScript</span><span class="tag n">HTML</span><span class="tag n">CSS</span>
+            <span class="tag v">Java</span><span class="tag n">Python</span><span class="tag n">C</span><span class="tag n">C++</span><span class="tag c">JavaScript</span><span class="tag n">HTML</span><span class="tag n">CSS</span>
+          </div>
+        </div>
+        <div class="marquee-row">
+          <div class="marquee-track right">
+            <span class="tag c">Node.js</span><span class="tag n">Express.js</span><span class="tag n">MongoDB</span><span class="tag n">MySQL</span><span class="tag v">Supabase</span>
+            <span class="tag c">Node.js</span><span class="tag n">Express.js</span><span class="tag n">MongoDB</span><span class="tag n">MySQL</span><span class="tag v">Supabase</span>
+          </div>
+        </div>
+        <div class="marquee-row">
+          <div class="marquee-track left2">
+            <span class="tag n">Git / GitHub</span><span class="tag n">Linux</span><span class="tag n">VS Code</span><span class="tag c">Electron</span><span class="tag v">Chrome Extension</span>
+            <span class="tag n">Git / GitHub</span><span class="tag n">Linux</span><span class="tag n">VS Code</span><span class="tag c">Electron</span><span class="tag v">Chrome Extension</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-eyebrow reveal">projects</div>
+    <h2 class="section-title reveal">Swipe through what I've built</h2>
+    <p class="section-sub reveal">Drag the card, or use the arrows — yes, it works exactly like SwipeHire.</p>
+
+    <div class="deck-wrap reveal">
+      <div class="deck" id="deck">
+        <!-- cards injected by JS -->
+      </div>
+      <div class="deck-controls">
+        <button class="deck-btn" id="prevBtn" aria-label="Previous project">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="deck-dots" id="deckDots"></div>
+        <button class="deck-btn" id="nextBtn" aria-label="Next project">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="deck-hint">card <span id="cardIndex">1</span> of <span id="cardTotal">3</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-eyebrow reveal">contact</div>
+    <h2 class="contact-title reveal">Let's build<br>something <span class="accent">real.</span></h2>
+    <p class="contact-sub reveal">Open to internships, freelance work, and collaborations. Fill in your details below.</p>
+    <div class="contact-links reveal">
+      <!-- EDIT HERE: replace href + visible text with your real details -->
+      <a href="mailto:your@email.com">
+        <div><div class="label">email</div><div class="value">your@email.com</div></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+      <a href="https://github.com/vedantpanhale1055-MH" target="_blank" rel="noopener">
+        <div><div class="label">github</div><div class="value">github.com/vedantpanhale1055-MH</div></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+      <a href="https://linkedin.com/in/your-linkedin" target="_blank" rel="noopener">
+        <div><div class="label">linkedin</div><div class="value">linkedin.com/in/your-linkedin</div></div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Built by Vedant Panhale · <span id="year"></span> · <a href="#top">back to top ↑</a></div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---- In-page nav: intercept hash links and scroll manually ---- */
+/* (some preview environments mistake plain #hash navigation for leaving the page) */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const id = link.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* ---- Scroll reveal ---- */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('in-view'), i * 50);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ---- Project data ---- */
+/* EDIT HERE: update descriptions or add more projects — the deck below reads straight from this array */
+const projects = [
+  {
+    status: "Live build",
+    name: "SwipeHire",
+    desc: "AI job discovery and application tracker — swipe to triage listings, an AI match score against your resume, a Kanban board for applications, and AI-tailored resumes per job.",
+    tech: ["Next.js", "Supabase", "Groq", "Vercel"],
+    url: "https://github.com/vedantpanhale1055-MH/Swipehire"
+  },
+  {
+    status: "Shipped v1.4",
+    name: "FocusGuard AI",
+    desc: "A context-aware distraction blocker built as an Electron desktop app plus a companion Chrome extension. Instead of a static blocklist, an AI checks whether what you're doing actually matches your stated session goal — then allows or blocks it, with session persistence and post-session AI analysis.",
+    tech: ["Electron", "Chrome Extension", "Groq", "Supabase"],
+    url: "https://github.com/vedantpanhale1055-MH/focusguard"
+  },
+  {
+    status: "In progress",
+    name: "BudgetWise",
+    desc: "A personal budgeting app for tracking expenses and visualizing spending patterns over time.",
+    tech: ["JavaScript", "HTML", "CSS"],
+    url: "https://github.com/vedantpanhale1055-MH/budgetwise"
+  },
+  {
+    status: "More on GitHub",
+    name: "Explore more",
+    desc: "A handful of Python CLI tools — an expense tracker, file organizer, password generator, task tracker, and more — plus everything else I've shipped, all on GitHub.",
+    tech: ["Python", "CLI", "Open source"],
+    url: "https://github.com/vedantpanhale1055-MH",
+    linkText: "View GitHub profile"
+  }
+];
+
+/* ---- Deck rendering ---- */
+const deck = document.getElementById('deck');
+const dotsWrap = document.getElementById('deckDots');
+const cardIndexEl = document.getElementById('cardIndex');
+document.getElementById('cardTotal').textContent = projects.length;
+
+let current = 0;
+let cardEls = [];
+
+function svgArrow(){
+  return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>';
+}
+
+function buildCards(){
+  deck.innerHTML = '';
+  cardEls = projects.map((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'p-card';
+    card.innerHTML = `
+      <div class="swipe-stamp next">NEXT</div>
+      <div class="swipe-stamp prev">BACK</div>
+      <div class="card-top">
+        <span class="card-num mono">0${i+1} / 0${projects.length}</span>
+        <span class="card-status">${p.status}</span>
+      </div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-desc">${p.desc}</div>
+      <div class="card-tech">${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}</div>
+      <a class="card-link" href="${p.url}" target="_blank" rel="noopener">${p.linkText || 'View on GitHub'} ${svgArrow()}</a>
+    `;
+    deck.appendChild(card);
+    return card;
+  });
+  layoutDeck();
+  buildDots();
+}
+
+function layoutDeck(){
+  cardEls.forEach((card, i) => {
+    const offset = (i - current + projects.length) % projects.length;
+    card.style.pointerEvents = offset === 0 ? 'auto' : 'none';
+    if (offset === 0) {
+      card.style.zIndex = 3;
+      card.style.transform = 'translateX(0) rotate(0deg) scale(1)';
+      card.style.opacity = '1';
+    } else if (offset === 1) {
+      card.style.zIndex = 2;
+      card.style.transform = 'translateX(14px) rotate(3deg) scale(0.96)';
+      card.style.opacity = '0.9';
+    } else if (offset === 2) {
+      card.style.zIndex = 1;
+      card.style.transform = 'translateX(26px) rotate(6deg) scale(0.92)';
+      card.style.opacity = '0.6';
+    } else {
+      card.style.zIndex = 0;
+      card.style.transform = 'translateX(0) scale(0.9)';
+      card.style.opacity = '0';
+    }
+  });
+}
+
+function buildDots(){
+  dotsWrap.innerHTML = '';
+  projects.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'deck-dot' + (i === current ? ' active' : '');
+    dotsWrap.appendChild(dot);
+  });
+}
+
+function goTo(index, dir){
+  const topCard = cardEls[current];
+  const stampNext = topCard.querySelector('.swipe-stamp.next');
+  const stampPrev = topCard.querySelector('.swipe-stamp.prev');
+  topCard.classList.remove('dragging');
+  if (dir === 1) {
+    stampNext.style.opacity = '1';
+    topCard.style.transform = 'translateX(-140%) rotate(-18deg)';
+    topCard.style.opacity = '0';
+  } else if (dir === -1) {
+    stampPrev.style.opacity = '1';
+    topCard.style.transform = 'translateX(140%) rotate(18deg)';
+    topCard.style.opacity = '0';
+  }
+  current = (index + projects.length) % projects.length;
+  cardIndexEl.textContent = current + 1;
+  setTimeout(() => {
+    stampNext.style.opacity = '0';
+    stampPrev.style.opacity = '0';
+    layoutDeck();
+    buildDots();
+  }, dir ? 320 : 0);
+}
+
+document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1, 1));
+document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1, -1));
+
+/* ---- Drag / swipe on top card ---- */
+let startX = 0, dx = 0, dragging = false;
+
+deck.addEventListener('pointerdown', (e) => {
+  const topCard = cardEls[current];
+  if (e.target.closest('a')) return; // let links work
+  if (!topCard.contains(e.target)) return;
+  dragging = true;
+  startX = e.clientX;
+  topCard.classList.add('dragging');
+  topCard.setPointerCapture(e.pointerId);
+});
+
+deck.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  const topCard = cardEls[current];
+  dx = e.clientX - startX;
+  const rot = dx / 18;
+  topCard.style.transform = `translateX(${dx}px) rotate(${rot}deg)`;
+  const nextStamp = topCard.querySelector('.swipe-stamp.next');
+  const prevStamp = topCard.querySelector('.swipe-stamp.prev');
+  nextStamp.style.opacity = dx < -30 ? Math.min(Math.abs(dx)/100, 1) : 0;
+  prevStamp.style.opacity = dx > 30 ? Math.min(dx/100, 1) : 0;
+});
+
+function endDrag(e){
+  if (!dragging) return;
+  dragging = false;
+  const topCard = cardEls[current];
+  topCard.classList.remove('dragging');
+  if (dx < -90) {
+    goTo(current + 1, 1);
+  } else if (dx > 90) {
+    goTo(current - 1, -1);
+  } else {
+    topCard.style.transform = 'translateX(0) rotate(0deg) scale(1)';
+    topCard.querySelector('.swipe-stamp.next').style.opacity = '0';
+    topCard.querySelector('.swipe-stamp.prev').style.opacity = '0';
+  }
+  dx = 0;
+}
+deck.addEventListener('pointerup', endDrag);
+deck.addEventListener('pointerleave', endDrag);
+
+/* ---- Keyboard support ---- */
+deck.setAttribute('tabindex', '0');
+deck.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') goTo(current + 1, 1);
+  if (e.key === 'ArrowLeft') goTo(current - 1, -1);
+});
+
+buildCards();
+</script>
+
+</body>
+</html>
