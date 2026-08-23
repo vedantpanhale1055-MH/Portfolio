@@ -75,6 +75,7 @@
 
   /* ---------- NAV ---------- */
   nav{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .scroll-progress{position:fixed;top:0;left:0;height:2.5px;background:var(--coral);width:0%;z-index:70;transition:width .1s linear;}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;}
   .nav-mark{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;display:flex;align-items:center;gap:9px;}
   .nav-mark .dot{width:9px;height:9px;border-radius:50%;background:var(--coral);flex-shrink:0;}
@@ -185,6 +186,8 @@
   .p-card .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
   .p-card .card-num{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--mute);}
   .p-card .card-status{font-family:'Space Mono',monospace;font-size:0.72rem;padding:5px 11px;border-radius:99px;background:var(--violet-dim);color:var(--violet);}
+  .p-card .card-status.status-shipped{background:var(--coral-dim);color:var(--coral);}
+  .p-card .card-status.status-neutral{background:var(--panel);color:var(--mute);border:1px solid var(--line);}
   .p-card .card-status-group{display:flex;align-items:center;gap:6px;}
   .p-card .match-badge{font-family:'Space Mono',monospace;font-size:0.72rem;padding:5px 11px;border-radius:99px;background:var(--coral-dim);color:var(--coral);}
   .p-card .card-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:-0.01em;margin-bottom:12px;}
@@ -220,6 +223,9 @@
   .contact-links .value{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:1.15rem;}
   .contact-links svg{opacity:0.5;transition:transform .15s ease;}
   .contact-links a:hover svg{transform:translate(3px,-3px);opacity:1;}
+  .contact-fallback{margin-top:18px;font-size:0.8rem;color:#8A8479;}
+  .contact-fallback #copyEmailBtn{background:none;border:none;font:inherit;color:#B9B4AC;cursor:pointer;padding:0;border-bottom:1px dashed #4A453D;}
+  .contact-fallback #copyEmailBtn:hover{color:var(--coral);}
 
   footer{padding:34px 0 44px;text-align:center;color:#8A8479;font-size:0.82rem;font-family:'Space Mono',monospace;background:var(--surface-inverse);}
   footer .term-hint{background:none;border:none;font:inherit;color:inherit;cursor:pointer;border-bottom:1px dashed #4A453D;padding:0;}
@@ -280,6 +286,8 @@
 </head>
 <body>
 
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 <nav>
   <div class="wrap">
     <a href="#top" class="nav-mark"><span class="dot"></span>Vedant Panhale</a>
@@ -289,7 +297,7 @@
       <a href="#contact">Contact</a>
     </div>
     <div class="pill"><span class="blip"></span>Open to work</div>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
       <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
     </button>
@@ -305,8 +313,8 @@
 </nav>
 
 <header class="hero" id="top">
-  <div class="hero-shape"></div>
-  <div class="hero-shape two"></div>
+  <div class="hero-shape" aria-hidden="true"></div>
+  <div class="hero-shape two" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow-row reveal">
       <span class="eyebrow">UI/UX design <strong>·</strong> full-stack development</span>
@@ -394,19 +402,20 @@
     <p class="contact-sub reveal">Open to internships, freelance work, and collaborations. Reach out directly below.</p>
     <div class="contact-links reveal">
       <!-- EDIT HERE: replace href + visible text with your real details -->
-      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vedant.panhale.1055@gmail.com&su=Portfolio%20Contact" target="_blank" rel="noopener">
+      <a href="mailto:vedant.panhale.1055@gmail.com?subject=Portfolio%20Contact">
         <div><div class="label">email</div><div class="value">vedant.panhale.1055@gmail.com</div></div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
       </a>
       <a href="https://github.com/vedantpanhale1055-MH" target="_blank" rel="noopener">
         <div><div class="label">github</div><div class="value">github.com/vedantpanhale1055-MH</div></div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.6 2.8 5.5 3.1 5.5 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.1 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
       </a>
       <a href="https://www.linkedin.com/in/vedant-panhale/" target="_blank" rel="noopener">
         <div><div class="label">linkedin</div><div class="value">linkedin.com/in/vedant-panhale</div></div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
       </a>
     </div>
+    <p class="contact-fallback mono reveal">Prefer to skip your mail app? <button type="button" id="copyEmailBtn">copy email instead</button></p>
   </div>
 </section>
 
@@ -432,6 +441,18 @@
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---- Scroll progress bar ---- */
+const scrollProgress = document.getElementById('scrollProgress');
+function updateScrollProgress(){
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  scrollProgress.style.width = pct + '%';
+}
+window.addEventListener('scroll', updateScrollProgress, { passive: true });
+window.addEventListener('resize', updateScrollProgress);
+updateScrollProgress();
 
 /* ---- Live build log: pulls latest public GitHub activity ---- */
 function timeAgo(dateStr){
@@ -466,6 +487,7 @@ const root = document.documentElement;
 function applyTheme(theme){
   if (theme === 'dark') root.setAttribute('data-theme', 'dark');
   else root.removeAttribute('data-theme');
+  themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
 }
 const savedTheme = localStorage.getItem('theme');
 const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -566,6 +588,12 @@ function svgArrow(){
   return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>';
 }
 
+function statusToneClass(status){
+  if (status.startsWith('Shipped')) return 'status-shipped';
+  if (status === 'More on GitHub') return 'status-neutral';
+  return '';
+}
+
 function buildCards(){
   deck.innerHTML = '';
   cardEls = projects.map((p, i) => {
@@ -578,7 +606,7 @@ function buildCards(){
         <span class="card-num mono">0${i+1} / 0${projects.length}</span>
         <span class="card-status-group">
           ${p.match ? `<span class="match-badge" title="A little wink at SwipeHire's own AI match score">${p.match}</span>` : ''}
-          <span class="card-status">${p.status}</span>
+          <span class="card-status ${statusToneClass(p.status)}">${p.status}</span>
         </span>
       </div>
       <div class="card-name">${p.name}</div>
@@ -706,6 +734,19 @@ deck.addEventListener('keydown', (e) => {
 
 buildCards();
 
+/* ---- Copy email fallback ---- */
+const copyEmailBtn = document.getElementById('copyEmailBtn');
+copyEmailBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('vedant.panhale.1055@gmail.com');
+    const original = copyEmailBtn.textContent;
+    copyEmailBtn.textContent = 'copied!';
+    setTimeout(() => { copyEmailBtn.textContent = original; }, 1800);
+  } catch (err) {
+    copyEmailBtn.textContent = 'vedant.panhale.1055@gmail.com';
+  }
+});
+
 /* ---- Terminal easter egg ---- */
 const terminalOverlay = document.getElementById('terminalOverlay');
 const terminalBody = document.getElementById('terminalBody');
@@ -734,9 +775,10 @@ function closeTerminal(){
 }
 
 const terminalCommands = {
-  help: () => ['Available commands:', '  whoami      — who runs this site', '  projects    — what I\'ve built', '  contact     — how to reach me', '  resume      — open my GitHub', '  clear       — clear the screen', '  esc / exit  — close this terminal'],
+  help: () => ['Available commands:', '  whoami      — who runs this site', '  projects    — what I\'ve built (or ls)', '  contact     — how to reach me', '  resume      — open my GitHub', '  clear       — clear the screen', '  esc / exit  — close this terminal'],
   whoami: () => ['Vedant Panhale — CSE student, UI/UX + full-stack developer.', 'Currently shipping SwipeHire, FocusGuard AI, and BudgetWise.'],
   projects: () => projects.map(p => `${p.name} — ${p.status}`),
+  ls: () => projects.map(p => `${p.name} — ${p.status}`),
   contact: () => ['email:    vedant.panhale.1055@gmail.com', 'github:   github.com/vedantpanhale1055-MH', 'linkedin: linkedin.com/in/vedant-panhale'],
   resume: () => { window.open('https://github.com/vedantpanhale1055-MH', '_blank'); return ['Opening GitHub in a new tab…']; },
   sudo: () => ['Nice try. This terminal has no root, just vibes.'],
