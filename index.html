@@ -34,6 +34,8 @@
     --radius:14px;
     --surface-inverse:#141110;
     --nav-bg:rgba(255,255,255,0.86);
+    --contrast-bg:#141110;
+    --contrast-fg:#FFFFFF;
   }
   [data-theme="dark"]{
     --paper:#15120F;
@@ -47,6 +49,8 @@
     --mute:#9C968C;
     --surface-inverse:#0A0908;
     --nav-bg:rgba(21,18,15,0.86);
+    --contrast-bg:#F4EFE4;
+    --contrast-fg:#141110;
   }
   body{transition:background-color .25s ease, color .25s ease;}
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -123,9 +127,9 @@
   .build-log{margin-top:30px;display:flex;align-items:center;gap:9px;font-size:0.78rem;color:var(--mute);letter-spacing:0.01em;}
   .build-log .live-dot{width:6px;height:6px;border-radius:50%;background:var(--coral);flex-shrink:0;animation:blip 2.2s ease-in-out infinite;}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:10px;font-weight:600;font-size:0.95rem;font-family:'Inter',sans-serif;transition:transform .15s ease, box-shadow .15s ease;}
-  .btn-primary{background:var(--surface-inverse);color:#fff;}
+  .btn-primary{background:var(--contrast-bg);color:var(--contrast-fg);}
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(20,17,16,0.4);}
-  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);}
   .btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px);}
 
   /* ---------- REVEAL ---------- */
@@ -181,6 +185,8 @@
   .p-card .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
   .p-card .card-num{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--mute);}
   .p-card .card-status{font-family:'Space Mono',monospace;font-size:0.72rem;padding:5px 11px;border-radius:99px;background:var(--violet-dim);color:var(--violet);}
+  .p-card .card-status-group{display:flex;align-items:center;gap:6px;}
+  .p-card .match-badge{font-family:'Space Mono',monospace;font-size:0.72rem;padding:5px 11px;border-radius:99px;background:var(--coral-dim);color:var(--coral);}
   .p-card .card-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:-0.01em;margin-bottom:12px;}
   .p-card .card-desc{color:var(--mute);font-size:0.96rem;flex:1;}
   .p-card .card-tech{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 20px;}
@@ -193,8 +199,8 @@
   .swipe-stamp.prev{right:24px;color:var(--coral);border-color:var(--coral);transform:rotate(14deg);}
 
   .deck-controls{display:flex;align-items:center;gap:22px;}
-  .deck-btn{width:46px;height:46px;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .15s ease, border-color .15s ease;}
-  .deck-btn:hover{transform:translateY(-2px);border-color:var(--ink);}
+  .deck-btn{width:46px;height:46px;border-radius:50%;background:var(--contrast-bg);color:var(--contrast-fg);border:1.5px solid transparent;display:flex;align-items:center;justify-content:center;transition:transform .15s ease, border-color .15s ease;}
+  .deck-btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px rgba(20,17,16,0.35);}
   .deck-dots{display:flex;gap:8px;}
   .deck-dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s ease, width .2s ease;}
   .deck-dot.active{background:var(--coral);width:20px;border-radius:4px;}
@@ -216,6 +222,27 @@
   .contact-links a:hover svg{transform:translate(3px,-3px);opacity:1;}
 
   footer{padding:34px 0 44px;text-align:center;color:#8A8479;font-size:0.82rem;font-family:'Space Mono',monospace;background:var(--surface-inverse);}
+  footer .term-hint{background:none;border:none;font:inherit;color:inherit;cursor:pointer;border-bottom:1px dashed #4A453D;padding:0;}
+  footer .term-hint:hover{color:var(--coral);}
+
+  /* ---------- TERMINAL EASTER EGG ---------- */
+  .terminal-overlay{position:fixed;inset:0;background:rgba(10,9,8,0.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px;}
+  .terminal-overlay.open{display:flex;}
+  .terminal-window{width:100%;max-width:620px;background:#1E1E1E;border-radius:10px;overflow:hidden;box-shadow:0 40px 90px -20px rgba(0,0,0,0.6);font-family:'Space Mono',monospace;border:1px solid rgba(255,255,255,0.08);}
+  .terminal-titlebar{position:relative;display:flex;align-items:center;gap:7px;padding:11px 14px;background:#2B2B2B;}
+  .terminal-titlebar .tl-dot{width:11px;height:11px;border-radius:50%;}
+  .terminal-titlebar .tl-dot.red{background:#FF5F56;}
+  .terminal-titlebar .tl-dot.yellow{background:#FFBD2E;}
+  .terminal-titlebar .tl-dot.green{background:#27C93F;}
+  .terminal-title{position:absolute;left:50%;transform:translateX(-50%);font-size:0.74rem;color:#9B9B9B;}
+  .terminal-body{padding:16px 18px;height:300px;overflow-y:auto;color:#D4D4D4;font-size:0.84rem;line-height:1.65;}
+  .terminal-line{white-space:pre-wrap;word-break:break-word;margin-bottom:2px;}
+  .terminal-line.cmd-echo::before{content:'vedant@portfolio ~ % ';color:#7EE787;}
+  .terminal-line.muted{color:#8A8479;}
+  .terminal-input-row{display:flex;align-items:center;gap:8px;padding:0 18px 16px;}
+  .terminal-prompt{color:#7EE787;font-size:0.84rem;white-space:nowrap;}
+  .terminal-input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:#F4EFE4;font-family:'Space Mono',monospace;font-size:0.84rem;}
+  @media (max-width:600px){.terminal-body{height:240px;}}
   footer a{border-bottom:1px dashed #4A453D;}
   footer a:hover{color:var(--coral);}
 
@@ -384,8 +411,24 @@
 </section>
 
 <footer>
-  <div class="wrap">Built by Vedant Panhale · <span id="year"></span> · <a href="#top">back to top ↑</a></div>
+  <div class="wrap">Built by Vedant Panhale · <span id="year"></span> · <a href="#top">back to top ↑</a> · <button type="button" class="term-hint" id="terminalHint">press $ for a surprise</button></div>
 </footer>
+
+<div class="terminal-overlay" id="terminalOverlay" role="dialog" aria-modal="true" aria-label="Terminal easter egg">
+  <div class="terminal-window">
+    <div class="terminal-titlebar">
+      <span class="tl-dot red"></span><span class="tl-dot yellow"></span><span class="tl-dot green"></span>
+      <span class="terminal-title">vedant@portfolio — zsh</span>
+    </div>
+    <div class="terminal-body" id="terminalBody">
+      <div class="terminal-line">Welcome. Press <strong>esc</strong> anytime to leave.</div>
+    </div>
+    <div class="terminal-input-row">
+      <span class="terminal-prompt">%</span>
+      <input type="text" id="terminalInput" class="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input">
+    </div>
+  </div>
+</div>
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -483,7 +526,8 @@ const projects = [
     name: "SwipeHire",
     desc: "AI job discovery and application tracker — swipe to triage listings, an AI match score against your resume, a Kanban board for applications, and AI-tailored resumes per job.",
     tech: ["Next.js", "Supabase", "Groq", "Vercel"],
-    url: "https://github.com/vedantpanhale1055-MH/Swipehire"
+    url: "https://github.com/vedantpanhale1055-MH/Swipehire",
+    match: "94% match"
   },
   {
     status: "Shipped v1.4",
@@ -532,7 +576,10 @@ function buildCards(){
       <div class="swipe-stamp prev">BACK</div>
       <div class="card-top">
         <span class="card-num mono">0${i+1} / 0${projects.length}</span>
-        <span class="card-status">${p.status}</span>
+        <span class="card-status-group">
+          ${p.match ? `<span class="match-badge" title="A little wink at SwipeHire's own AI match score">${p.match}</span>` : ''}
+          <span class="card-status">${p.status}</span>
+        </span>
       </div>
       <div class="card-name">${p.name}</div>
       <div class="card-desc">${p.desc}</div>
@@ -658,6 +705,77 @@ deck.addEventListener('keydown', (e) => {
 });
 
 buildCards();
+
+/* ---- Terminal easter egg ---- */
+const terminalOverlay = document.getElementById('terminalOverlay');
+const terminalBody = document.getElementById('terminalBody');
+const terminalInput = document.getElementById('terminalInput');
+const terminalHint = document.getElementById('terminalHint');
+
+function printLine(text, cls){
+  const line = document.createElement('div');
+  line.className = 'terminal-line' + (cls ? ' ' + cls : '');
+  line.textContent = text;
+  terminalBody.appendChild(line);
+  terminalBody.scrollTop = terminalBody.scrollHeight;
+}
+
+function openTerminal(){
+  terminalOverlay.classList.add('open');
+  if (!terminalOverlay.dataset.opened) {
+    terminalOverlay.dataset.opened = 'true';
+    terminalCommands.help().forEach(l => printLine(l));
+  }
+  setTimeout(() => terminalInput.focus(), 30);
+}
+function closeTerminal(){
+  terminalOverlay.classList.remove('open');
+  terminalInput.blur();
+}
+
+const terminalCommands = {
+  help: () => ['Available commands:', '  whoami      — who runs this site', '  projects    — what I\'ve built', '  contact     — how to reach me', '  resume      — open my GitHub', '  clear       — clear the screen', '  esc / exit  — close this terminal'],
+  whoami: () => ['Vedant Panhale — CSE student, UI/UX + full-stack developer.', 'Currently shipping SwipeHire, FocusGuard AI, and BudgetWise.'],
+  projects: () => projects.map(p => `${p.name} — ${p.status}`),
+  contact: () => ['email:    vedant.panhale.1055@gmail.com', 'github:   github.com/vedantpanhale1055-MH', 'linkedin: linkedin.com/in/vedant-panhale'],
+  resume: () => { window.open('https://github.com/vedantpanhale1055-MH', '_blank'); return ['Opening GitHub in a new tab…']; },
+  sudo: () => ['Nice try. This terminal has no root, just vibes.'],
+  exit: () => { closeTerminal(); return []; },
+  quit: () => { closeTerminal(); return []; },
+};
+
+terminalInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const raw = terminalInput.value.trim();
+    if (!raw) return;
+    printLine(raw, 'cmd-echo');
+    terminalInput.value = '';
+    const cmd = raw.toLowerCase().split(' ')[0];
+    if (cmd === 'clear') { terminalBody.innerHTML = ''; return; }
+    const handler = terminalCommands[cmd];
+    if (handler) {
+      const output = handler();
+      output.forEach(l => printLine(l));
+    } else {
+      printLine(`command not found: ${raw} — type 'help'`, 'muted');
+    }
+  } else if (e.key === 'Escape') {
+    closeTerminal();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if (e.key === '$') {
+    e.preventDefault();
+    openTerminal();
+  }
+});
+terminalHint.addEventListener('click', openTerminal);
+terminalOverlay.addEventListener('click', (e) => {
+  if (e.target === terminalOverlay) closeTerminal();
+});
 </script>
 
 </body>
