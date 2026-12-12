@@ -11,9 +11,9 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vedant Panhale — UI/UX + Full-Stack Developer</title>
-<meta name="description" content="Vedant Panhale — UI/UX and full-stack developer. Building SwipeHire, FocusGuard AI, and BudgetWise. Open to internships, freelance work, and collaborations.">
+<meta name="description" content="Vedant Panhale — UI/UX and full-stack developer. Building AlgoCity, FocusGuard AI, and BudgetWise. Open to internships, freelance work, and collaborations.">
 <meta property="og:title" content="Vedant Panhale — UI/UX + Full-Stack Developer">
-<meta property="og:description" content="I design and build products end to end — from interface to database. Currently shipping SwipeHire, FocusGuard AI, and BudgetWise.">
+<meta property="og:description" content="I design and build products end to end — from interface to database. Currently shipping AlgoCity, FocusGuard AI, and BudgetWise.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23FF4D2E%22/></svg>">
@@ -323,7 +323,7 @@
       <span>Vedant</span>
       <span>Panhale<span class="accent">.</span></span>
     </h1>
-    <p class="lede reveal">I design and build products end to end — from the interface down to the database. Currently shipping <span style="color:var(--ink);font-weight:600;">SwipeHire</span>, <span style="color:var(--ink);font-weight:600;">FocusGuard AI</span>, and <span style="color:var(--ink);font-weight:600;">BudgetWise</span>.</p>
+    <p class="lede reveal">I design and build products end to end — from the interface down to the database. Currently shipping <span style="color:var(--ink);font-weight:600;">AlgoCity</span>, <span style="color:var(--ink);font-weight:600;">FocusGuard AI</span>, and <span style="color:var(--ink);font-weight:600;">BudgetWise</span>.</p>
     <p class="reveal" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.1rem;color:var(--ink);max-width:480px;margin-bottom:36px;">"Build first. Decorate later."</p>
     <div class="hero-ctas reveal">
       <a class="btn btn-primary" href="#projects">See what I've built</a>
@@ -340,7 +340,7 @@
     <div class="about-grid">
       <div class="about-text reveal">
         <p>I work across <strong>UI/UX design</strong> and <strong>full-stack development</strong> — I like owning a product from the first wireframe to the deployed backend, rather than handing it off halfway.</p>
-        <p>Most of what I build starts as an independent project: a real problem, a working prototype, then a shipped product. That's how <strong>SwipeHire</strong>, <strong>FocusGuard AI</strong>, and <strong>BudgetWise</strong> came together — each one taken from idea through to a live, iterated build.</p>
+        <p>Most of what I build starts as an independent project: a real problem, a working prototype, then a shipped product. That's how <strong>AlgoCity</strong>, <strong>FocusGuard AI</strong>, and <strong>BudgetWise</strong> came together — each one taken from idea through to a live, iterated build.</p>
         <p>I work solo across the full stack: designing the interface, wiring up the backend and database, and deploying the result. Between projects I build smaller tools too — a handful of Python CLI utilities live on my GitHub, built for the same reason as everything else: to solve a real problem and ship it.</p>
       </div>
       <div class="marquee-col reveal">
@@ -372,7 +372,7 @@
   <div class="wrap">
     <div class="section-eyebrow reveal">projects</div>
     <h2 class="section-title reveal">Swipe through what I've built</h2>
-    <p class="section-sub reveal">Drag the card, or use the arrows — yes, it works exactly like SwipeHire.</p>
+    <p class="section-sub reveal">Drag the card, or use the arrows to flip through.</p>
 
     <div class="deck-wrap reveal">
       <div class="deck" id="deck" role="group" aria-label="Project cards" aria-roledescription="carousel">
@@ -544,12 +544,11 @@ revealEls.forEach(el => revealObserver.observe(el));
 /* EDIT HERE: update descriptions or add more projects — the deck below reads straight from this array */
 const projects = [
   {
-    status: "In testing",
-    name: "SwipeHire",
-    desc: "AI job discovery and application tracker — swipe to triage listings, an AI match score against your resume, a Kanban board for applications, and AI-tailored resumes per job.",
-    tech: ["Next.js", "Supabase", "Groq", "Vercel"],
-    url: "https://github.com/vedantpanhale1055-MH/Swipehire",
-    match: "94% match"
+    status: "In progress",
+    name: "AlgoCity",
+    desc: "A gamified DSA practice platform — every algorithm you solve becomes a building in your skill city. Efficiency sets its tier, from hut to skyscraper to landmark, and lines between buildings show how concepts connect and how your solutions improved. GitHub login, a Postgres-backed problem catalog and a deployed API.",
+    tech: ["React", "TypeScript", "Fastify", "PostgreSQL"],
+    url: "https://github.com/vedantpanhale1055-MH/AlgoCity"
   },
   {
     status: "Shipped — improving",
@@ -605,7 +604,7 @@ function buildCards(){
       <div class="card-top">
         <span class="card-num mono">0${i+1} / 0${projects.length}</span>
         <span class="card-status-group">
-          ${p.match ? `<span class="match-badge" title="A little wink at SwipeHire's own AI match score">${p.match}</span>` : ''}
+          ${p.match ? `<span class="match-badge">${p.match}</span>` : ''}
           <span class="card-status ${statusToneClass(p.status)}">${p.status}</span>
         </span>
       </div>
@@ -776,7 +775,7 @@ function closeTerminal(){
 
 const terminalCommands = {
   help: () => ['Available commands:', '  whoami      — who runs this site', '  projects    — what I\'ve built (or ls)', '  contact     — how to reach me', '  resume      — open my GitHub', '  clear       — clear the screen', '  esc / exit  — close this terminal'],
-  whoami: () => ['Vedant Panhale — CSE student, UI/UX + full-stack developer.', 'Currently shipping SwipeHire, FocusGuard AI, and BudgetWise.'],
+  whoami: () => ['Vedant Panhale — CSE student, UI/UX + full-stack developer.', 'Currently shipping AlgoCity, FocusGuard AI, and BudgetWise.'],
   projects: () => projects.map(p => `${p.name} — ${p.status}`),
   ls: () => projects.map(p => `${p.name} — ${p.status}`),
   contact: () => ['email:    vedant.panhale.1055@gmail.com', 'github:   github.com/vedantpanhale1055-MH', 'linkedin: linkedin.com/in/vedant-panhale'],
